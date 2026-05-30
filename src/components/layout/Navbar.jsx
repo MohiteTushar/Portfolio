@@ -77,15 +77,21 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-700 overflow-hidden"
+            className="md:hidden bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-700 shadow-xl overflow-hidden"
           >
-            <div className="px-4 py-4 space-y-3">
+            <div className="px-4 py-2">
               {links.map(l => (
                 <NavLink
                   key={l.to}
                   to={l.to}
                   end={l.to === '/'}
-                  className={linkClass}
+                  className={({ isActive }) =>
+                    `block py-3 px-4 rounded-lg text-sm font-medium transition-colors ${
+                      isActive
+                        ? 'bg-cyan-500/10 text-cyan-500 dark:text-cyan-400'
+                        : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                    }`
+                  }
                   onClick={() => setOpen(false)}
                 >
                   {l.label}
